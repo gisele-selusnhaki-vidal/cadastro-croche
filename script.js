@@ -10,7 +10,7 @@ function abrirTab(index) {
     document.querySelectorAll('.tab-btn')[index].classList.add('active');
 
     if (index === 0) {
-        listarClientes();
+        listarPecas();
     }
 }
 
@@ -63,18 +63,16 @@ async function calcularIMC() {
     }
 }
 
-async function cadastrarCliente() {
+async function cadastrarPecas() {
     const dados = {
-        cpf: document.getElementById("cliente_cpf").value,
-        nome: document.getElementById("cliente_nome").value,
-        idade: document.getElementById("cliente_idade").value,
-        endereco: document.getElementById("cliente_endereco").value,
-        bairro: document.getElementById("cliente_bairro").value,
-        contato: document.getElementById("cliente_contato").value
+      
+        nome: document.getElementById("pecas_nome").value,
+        codigo: document.getElementById("pecas_codigo").value
+       
     };
 
     try {
-        const res = await fetch("http://localhost:3000/clientes", {
+        const res = await fetch("http://localhost:3000/pecas", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -83,9 +81,9 @@ async function cadastrarCliente() {
         });
 
         const resultado = await res.json();
-        document.getElementById("resultadoCliente").innerHTML = formatarResposta(resultado);
+        document.getElementById("resultadoPecas").innerHTML = formatarResposta(resultado);
     } catch (erro) {
-        document.getElementById("resultadoCliente").innerHTML = formatarResposta({ erro: "Falha na comunicação com o servidor." });
+        document.getElementById("resultadoPecas").innerHTML = formatarResposta({ erro: "Falha na comunicação com o servidor." });
     }
 }
 
@@ -149,64 +147,61 @@ function logout() {
     window.location.href = 'login.html';
 }
 
-async function listarClientes() {
+async function listarPecas() {
     // Limpar o input de busca
-    const buscaInput = document.getElementById("busca_cpf");
+    const buscaInput = document.getElementById("busca_pecas");
     if (buscaInput) buscaInput.value = "";
 
     try {
-        const res = await fetch("http://localhost:3000/clientes");
-        const clientes = await res.json();
-        renderizarClientes(clientes);
+        const res = await fetch("http://localhost:3000/pecas");
+        const pecas = await res.json();
+        renderizarPecas(pecas);
     } catch (erro) {
-        const container = document.getElementById("listaClientes");
+        const container = document.getElementById("listaPecas");
         if (container) {
-            container.innerHTML = `<div style="color: #721c24; padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">⚠️ Falha ao carregar clientes do servidor.</div>`;
+            container.innerHTML = `<div style="color: #721c24; padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">⚠️ Falha ao carregar peca do servidor.</div>`;
         }
     }
 }
 
-async function buscarClientes() {
-    const cpfBusca = document.getElementById("busca_cpf").value.trim();
-    if (!cpfBusca) {
-        listarClientes();
+async function buscarPecasPorCodigo() {
+    const codigoBusca = document.getElementById("busca_buscarPecasPorCodigo").value.trim();
+    if (!codigoBusca) {
+        listarPecas();
         return;
     }
 
     try {
-        const res = await fetch("http://localhost:3000/clientes");
-        const clientes = await res.json();
+        const res = await fetch("http://localhost:3000/pecas");
+        const pecas = await res.json();
         
         // Filtrar pelo CPF ignorando caracteres não numéricos
-        const cpfLimpo = cpfBusca.replace(/\D/g, '');
-        const filtrados = clientes.filter(c => c.cpf && c.cpf.replace(/\D/g, '') === cpfLimpo);
-        renderizarClientes(filtrados);
+        const codigoLimpo = codigoBusca.replace(/\D/g, '');
+        const filtrados = pecas.filter(c => c.codigo && c.codigo.replace(/\D/g, '') === codigoLimpo);
+        renderizarPecas(filtrados);
     } catch (erro) {
-        const container = document.getElementById("listaClientes");
+        const container = document.getElementById("listaPecas");
         if (container) {
-            container.innerHTML = `<div style="color: #721c24; padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">⚠️ Falha ao buscar cliente.</div>`;
+            container.innerHTML = `<div style="color: #721c24; padding: 15px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 5px;">⚠️ Falha ao buscar pecas.</div>`;
         }
     }
 }
 
-function renderizarClientes(clientes) {
-    const container = document.getElementById("listaClientes");
+function renderizarPecas(pecas) {
+    const container = document.getElementById("listaPecas");
     if (!container) return;
 
-    if (!clientes || clientes.length === 0) {
-        container.innerHTML = `<div class="no-clients">Nenhum cliente encontrado.</div>`;
+    if (!pecas || pecas.length === 0) {
+        container.innerHTML = `<div class="no-clients">Nenhuma pecas encontrada.</div>`;
         return;
     }
 
     let html = "";
-    clientes.forEach(cliente => {
+    pecas.forEach(pecas => {
         html += `
             <div class="client-card">
-                <h3>${cliente.nome || 'Sem Nome'}</h3>
-                <p><strong>CPF:</strong> ${cliente.cpf || '-'}</p>
-                <p><strong>Idade:</strong> ${cliente.idade || '-'} anos</p>
-                <p><strong>Endereço:</strong> ${cliente.endereco || '-'}, ${cliente.bairro || '-'}</p>
-                <p><strong>Contato:</strong> ${cliente.contato || '-'}</p>
+                <h3>${pecas.nome || 'Sem Nome'}</h3>
+                <p><strong>Código:</strong> ${pecas.codigo || '-'}</p>
             </div>
         `;
     });
@@ -216,8 +211,8 @@ function renderizarClientes(clientes) {
 // Carregar lista de clientes automaticamente ao abrir index.html
 if (window.location.pathname.endsWith('index.html') && localStorage.getItem('token')) {
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', listarClientes);
+        document.addEventListener('DOMContentLoaded', listarPecas);
     } else {
-        listarClientes();
+        listarPecas();
     }
 }

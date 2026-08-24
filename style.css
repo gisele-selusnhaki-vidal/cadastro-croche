@@ -2,11 +2,13 @@ body {
     font-family: Arial, sans-serif;
     max-width: 700px;
     margin: 40px auto;
-    background: #f4f4f4;
+    background: #e8f5e9; 
+    color: #2e4d32;
 }
 
 .tabs {
     display: flex;
+    gap: 8px;
     margin-bottom: 10px;
 }
 
@@ -15,65 +17,104 @@ body {
     padding: 15px;
     cursor: pointer;
     border: none;
-    background: #ddd;
+    background: #c8e6c9; 
+    color: #1b5e20;
     font-size: 16px;
+    font-weight: bold;
+    border-radius: 12px 12px 0 0; 
+    transition: background 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: #a5d6a7;
 }
 
 .tab-btn.active {
-    background: #007bff;
+    background: #2e7d32; 
     color: white;
 }
 
 .tab-content {
     display: none;
     background: white;
-    padding: 20px;
-    border-radius: 8px;
+    padding: 24px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .tab-content.active {
     display: block;
 }
 
+.tab-content h2 {
+    color: #1b5e20;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
 input {
     width: 100%;
-    padding: 10px;
-    margin: 8px 0;
+    padding: 12px;
+    margin: 8px 0 16px 0;
     box-sizing: border-box;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px; 
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
 }
 
 button {
     padding: 12px;
-    background: #28a745;
+    background: #388e3c; 
     color: white;
     border: none;
     width: 100%;
     cursor: pointer;
     font-size: 16px;
-    border-radius: 5px;
+    font-weight: bold;
+    border-radius: 8px; 
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #2e7d32;
 }
 
 .resultado {
     margin-top: 15px;
     padding: 15px;
-    background: #eee;
-    border-radius: 5px;
+    background: #f1f8e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 8px;
     min-height: 40px;
+    color: #1b5e20;
 }
 
 .logout-link {
     display: inline-block;
-    margin-top: 12px; /* space above */
-    margin-bottom: 24px; /* extra bottom space */
-    color: #555;
+    margin-top: 12px;
+    margin-bottom: 24px;
+    color: #388e3c;
     text-decoration: none;
     font-size: 0.9rem;
+    font-weight: bold;
     cursor: pointer;
-    float: right; /* align right */
-    margin-right: 20px; /* space from right edge */
+    float: right;
+    margin-right: 20px;
+    transition: color 0.3s ease;
 }
 
-/* Clientes list and search styles */
+.logout-link:hover {
+    color: #1b5e20;
+    text-decoration: underline;
+}
+
+
 .search-container {
     display: flex;
     gap: 10px;
@@ -88,7 +129,16 @@ button {
 
 .search-container button {
     width: auto;
-    padding: 10px 20px;
+    padding: 12px 20px;
+}
+
+
+.search-container button:nth-child(3) {
+    background: #6c757d;
+}
+
+.search-container button:nth-child(3):hover {
+    background: #5a6268;
 }
 
 .client-list {
@@ -99,33 +149,33 @@ button {
     background: #fff;
     padding: 15px;
     margin-bottom: 12px;
-    border-radius: 6px;
-    border-left: 5px solid #007bff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    border-top: 1px solid #eee;
-    border-right: 1px solid #eee;
-    border-bottom: 1px solid #eee;
+    border-radius: 10px; 
+    border-left: 6px solid #2e7d32; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-top: 1px solid #e8f5e9;
+    border-right: 1px solid #e8f5e9;
+    border-bottom: 1px solid #e8f5e9;
 }
 
 .client-card h3 {
     margin: 0 0 8px 0;
-    color: #333;
+    color: #1b5e20;
     font-size: 1.1rem;
 }
 
 .client-card p {
     margin: 4px 0;
     font-size: 0.95rem;
-    color: #555;
+    color: #333;
 }
 
 .client-card strong {
-    color: #222;
+    color: #1b5e20;
 }
 
 .no-clients {
     text-align: center;
-    color: #888;
+    color: #66bb6a;
     padding: 20px;
     font-style: italic;
 }

@@ -4,45 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabs com API</title>
+    <title>Cadastrar Pecas</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <div class="tabs">
-        <button class="tab-btn active" onclick="abrirTab(0)">Listar Clientes</button>
-        <button class="tab-btn" onclick="abrirTab(1)">Cadastrar Cliente</button>
+        <button class="tab-btn active" onclick="abrirTab(0)">Buscar Pecas</button>
+        <button class="tab-btn" onclick="abrirTab(1)">Cadastrar Produto Artesanal</button>
     </div>
     <a id="logout" class="logout-link" onclick="logout()">Logout</a>
 
     <!-- TAB 1 -->
     <div class="tab-content active">
-        <h2>Clientes Cadastrados</h2>
+        <h2>Pecas Cadastrados</h2>
 
         <div class="search-container">
-            <input type="text" id="busca_cpf" placeholder="Buscar por CPF">
-            <button onclick="buscarClientes()">Buscar</button>
-            <button onclick="listarClientes()" style="background: #6c757d;">Limpar</button>
+            <input type="text" id="busca_buscarPecasPorCodigo" placeholder="Buscar por código">
+            <button onclick="buscarPecasPorCodigo()">Buscar</button>
+            <button onclick="listarPecas()" style="background: #6c757d;">Limpar</button>
         </div>
 
-        <div id="listaClientes" class="client-list"></div>
+        <div id="listaPecas" class="client-list"></div>
     </div>
 
     <!-- TAB 2 -->
     <div class="tab-content">
-        <h2>Cadastrar Cliente</h2>
+        <h2>Cadastrar Pecas</h2>
 
-        <input type="text" id="cliente_cpf" placeholder="CPF">
-        <input type="text" id="cliente_nome" placeholder="Nome">
-        <input type="number" id="cliente_idade" placeholder="Idade">
-        <input type="text" id="cliente_endereco" placeholder="Endereço">
-        <input type="text" id="cliente_bairro" placeholder="Bairro">
-        <input type="text" id="cliente_contato" placeholder="Contato">
+     
+        <input type="text" id="pecas_nome" placeholder="Nome">
+        <input type="number" id="pecas_codigo" placeholder="Código">
+        
 
-        <button onclick="cadastrarCliente()">Cadastrar Cliente</button>
+        <button onclick="cadastrarPecas()">Cadastrar Produto</button>
 
-        <div class="resultado" id="resultadoCliente"></div>
+        <div class="resultado" id="resultadoPecas"></div>
     </div>
 
     <script src="script.js"></script>
